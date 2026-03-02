@@ -225,11 +225,8 @@ export default function Login() {
             "auth/invalid-email": "Please enter a valid email address.",
             "auth/too-many-requests": "Too many attempts. Please wait a moment.",
             "auth/popup-closed-by-user": "Sign-in popup was closed.",
-            "auth/network-request-failed": "Network error. Check your connection or authorized domains.",
-            "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Console.",
-            "auth/unauthorized-domain": "Your Vercel domain is not authorized in Firebase Console.",
         };
-        return map[code] || `Error: ${code || "Unknown event"}. Please try again.`;
+        return map[code] || "Something went wrong. Please try again.";
     }
 
     /* ── Title / subtitle per mode ── */

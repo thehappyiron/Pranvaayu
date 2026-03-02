@@ -607,9 +607,26 @@ function Header({ time, view, setView, alertsOpen, setAlertsOpen, city, onSearch
 
         {/* User Profile */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, paddingLeft: 12, borderLeft: "1px solid rgba(255,255,255,0.1)" }}>
-          <div style={{ textAlign: "right", display: "none" /* hidden on small screens maybe, but here we keep it simple */ }}>
+          <div style={{ textAlign: "right" }}>
             <div style={{ fontFamily: "'DM Sans'", fontWeight: 700, fontSize: 13, color: "#fff" }}>{user?.displayName || "Member"}</div>
-            <button onClick={onLogout} style={{ border: "none", background: "none", color: "#EF4444", fontSize: 11, fontWeight: 700, cursor: "pointer", padding: 0 }}>SIGN OUT</button>
+            <button
+              onClick={onLogout}
+              style={{
+                border: "none",
+                background: "none",
+                color: "#EF4444",
+                fontSize: 11,
+                fontWeight: 700,
+                cursor: "pointer",
+                padding: 0,
+                opacity: 0.8,
+                transition: "opacity 0.2s"
+              }}
+              onMouseEnter={e => e.currentTarget.style.opacity = "1"}
+              onMouseLeave={e => e.currentTarget.style.opacity = "0.8"}
+            >
+              SIGN OUT
+            </button>
           </div>
           {user?.photoURL ? (
             <img src={user.photoURL} alt="" style={{ width: 36, height: 36, borderRadius: "50%", border: "2px solid rgba(255,255,255,0.1)", objectFit: "cover" }} />
