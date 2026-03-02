@@ -27,6 +27,10 @@ app.use("/api/auth", require("./routes/auth"));
 // Health check
 app.get("/", (req, res) => res.json({ status: "Pranvaayu server running", port: PORT, dbConnected: mongoose.connection.readyState === 1 }));
 
-app.listen(PORT, () => {
-  console.log(`🚀 Pranvaayu server running on http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => {
+    console.log(`🚀 Pranvaayu server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
